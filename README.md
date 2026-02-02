@@ -1,6 +1,9 @@
 # Redis geospatial
 
 Conhecendo as funcionalidades de geospatial do Redis.
+
+![Exemplo de mapa com motoristas próximos](./prints/screenshot.png)
+
 Para rodar o projeto:
 
 ```bash
