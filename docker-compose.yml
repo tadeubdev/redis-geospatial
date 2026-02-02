@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:latest
+    container_name: redis-geospatial
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+  app:
+    build: .
+    container_name: node-geospatial-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/usr/src/app
+    depends_on:
+      - redis
+volumes:
+  redis-data:
