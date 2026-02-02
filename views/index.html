@@ -59,8 +59,14 @@
 
       function showDrivers(drivers) {
         clearDrivers();
-        drivers.forEach(d => {
-          const marker = L.marker([d.latitude, d.longitude], {icon: L.icon({iconUrl: 'https://cdn-icons-png.flaticon.com/512/1946/1946429.png', iconSize: [32,32]})}).addTo(map);
+        drivers.forEach((d, i) => {
+          const firstDriver = i === 0;
+          const marker = L.marker([d.latitude, d.longitude], {
+            icon: L.icon({
+              iconUrl: 'https://www.svgrepo.com/show/36472/driver.svg',
+              iconSize: firstDriver ? [32,32] : [18,18]
+            })
+          }).addTo(map);
           marker.bindPopup(`<b>${d.member}</b><br>Distância: ${d.distance.toFixed(2)} km`);
           driverMarkers.push(marker);
         });
